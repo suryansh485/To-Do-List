@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">My tasks</p>
+          <h1>To-do tracker</h1>
+        </div>
+        <div class="progress" aria-label="Task progress">
+          <span id="progressCount">0 / 0</span>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+      </header>
+
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <label class="sr-only" for="taskInput">New task</label>
+        <input
+          id="taskInput"
+          type="text"
+          placeholder="What needs to be done?"
+          maxlength="120"
+          required
+        />
+        <button type="submit" aria-label="Add task">Add</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" aria-label="Filter tasks">
+          <button class="filter active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="active">Active</button>
+          <button class="filter" type="button" data-filter="completed">Completed</button>
+        </div>
+        <button id="clearCompleted" class="clear-button" type="button">
+          Clear completed
+        </button>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <p id="emptyState" class="empty-state">Nothing here yet.</p>
+      <p id="errorMessage" class="error-message" role="alert"></p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
